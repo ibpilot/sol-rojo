@@ -1,0 +1,44 @@
+/* Motor de escenas: animación al entrar en viewport + control por --t (0-100). */
+.escena {
+  --t: 0;
+  position: relative;
+  background: var(--panel);
+  border: 1px solid #3a221d;
+  border-radius: var(--radio);
+  padding: 1rem 1rem 1.2rem;
+  margin: 2rem 0;
+  overflow: hidden;
+}
+.escena svg { width: 100%; height: auto; display: block; }
+.escena-titulo {
+  font: 700 .8rem/1.2 system-ui, sans-serif; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--rojo); margin: 0 0 .8rem;
+}
+.escena-controles { display: flex; align-items: center; gap: .8rem; margin-top: .9rem;
+  font: .9rem/1.4 system-ui, sans-serif; flex-wrap: wrap; }
+.escena-controles label { color: var(--ambar); }
+.control { flex: 1 1 12rem; accent-color: var(--rojo); cursor: pointer; }
+.escena .boton {
+  background: var(--rojo); color: #fff; border: none; border-radius: 8px;
+  padding: .5rem .9rem; font: 600 .9rem/1 system-ui, sans-serif; cursor: pointer; }
+.escena .boton:hover { background: var(--ambar); color: #140a08; }
+.escena .boton.sel { background: var(--ambar); color: #140a08; }
+.escena .leyenda { min-height: 2.4rem; margin-top: .7rem;
+  font: .92rem/1.5 system-ui, sans-serif; color: var(--texto); }
+
+/* Pasos discretos: un elemento data-cuando="N" se resalta cuando data-paso=N. */
+.escena [data-cuando] { opacity: .12; transition: opacity .45s ease, transform .45s ease; }
+.escena:not([data-paso]) [data-cuando] { opacity: 1; }
+.escena[data-paso="1"] [data-cuando~="1"],
+.escena[data-paso="2"] [data-cuando~="2"],
+.escena[data-paso="3"] [data-cuando~="3"],
+.escena[data-paso="4"] [data-cuando~="4"] { opacity: 1; }
+
+/* Animación de entrada: los elementos .aparece suben y se revelan al activarse. */
+.escena .aparece { opacity: 0; transform: translateY(12px); }
+.escena.activa .aparece { opacity: 1; transform: none;
+  transition: opacity .7s ease, transform .7s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .escena .aparece { opacity: 1; transform: none; transition: none; }
+  .escena * { animation: none !important; }
+}
