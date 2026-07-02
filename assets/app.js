@@ -4,6 +4,13 @@
 (function () {
   "use strict";
 
+  // Tema: aplicar preferencia guardada lo antes posible (default oscuro).
+  try {
+    if (localStorage.getItem("tema") === "claro") {
+      document.documentElement.setAttribute("data-tema", "claro");
+    }
+  } catch (e) { /* localStorage puede fallar en file://; ignorar */ }
+
   // Versión del sitio (cache-busting): se lee del ?v= del propio <script>.
   // Un cambio de ?v= en el HTML fuerza al navegador a recargar assets. bump.py lo sube.
   var VERSION = (function () {
@@ -205,8 +212,31 @@
     document.body.appendChild(pie);
   }
 
+  // Botón flotante para alternar tema claro/oscuro (en todas las páginas).
+  function initTema() {
+    if (document.querySelector(".toggle-tema")) return;
+    var btn = document.createElement("button");
+    btn.className = "toggle-tema";
+    btn.type = "button";
+    function pintar() {
+      var claro = document.documentElement.getAttribute("data-tema") === "claro";
+      btn.textContent = claro ? "🌙" : "☀";
+      btn.setAttribute("aria-pressed", claro ? "true" : "false");
+      btn.setAttribute("aria-label", claro ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+    }
+    pintar();
+    btn.addEventListener("click", function () {
+      var claro = document.documentElement.getAttribute("data-tema") === "claro";
+      if (claro) document.documentElement.removeAttribute("data-tema");
+      else document.documentElement.setAttribute("data-tema", "claro");
+      try { localStorage.setItem("tema", claro ? "oscuro" : "claro"); } catch (e) {}
+      pintar();
+    });
+    document.body.appendChild(btn);
+  }
+
   function arrancar() {
-    initGlosario(); initDiagramas(); initEscenas(); initBarraSerie(); initPie();
+    initGlosario(); initDiagramas(); initEscenas(); initBarraSerie(); initPie(); initTema();
   }
 
   if (document.readyState === "loading") {

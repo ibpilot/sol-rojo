@@ -176,3 +176,25 @@ body.con-barra { padding-top: 3.1rem; }
 .persona .rol { color: var(--ambar); font: 600 .9rem/1.2 system-ui, sans-serif; margin: 0 0 .8rem; }
 .persona p { font: 1rem/1.6 system-ui, sans-serif; margin: 0 0 .9rem; }
 .persona a { color: var(--ambar); font: 600 .9rem/1 system-ui, sans-serif; text-decoration: none; }
+
+/* ---- Tema claro (opt-in por botón; el default oscuro vive en :root) ---- */
+html[data-tema="claro"] {
+  --fondo: #fdf6ee;
+  --panel: #f6ebdc;
+  --texto: #2a1c17;
+  --rojo:  #c62828;
+  --ambar: #a85a00;
+}
+html[data-tema="claro"] .pie { color: #8a7a70; }
+
+/* ---- Botón flotante de tema (lo inyecta app.js en todas las páginas) ---- */
+.toggle-tema {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1000;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 1px solid var(--rojo); background: var(--panel); color: var(--texto);
+  font: 1.2rem/1 system-ui, sans-serif; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.toggle-tema:hover { border-color: var(--ambar); }
+.toggle-tema:focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
